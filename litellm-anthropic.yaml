@@ -1,0 +1,22 @@
+# LiteLLM proxy: exposes an Anthropic-compatible /v1/messages endpoint and
+# translates (tool_use <-> tool_calls, streaming) onto the local vLLM OpenAI
+# server. Lets the cao-agent-platform's @anthropic-ai/sdk talk to the local
+# Qwen model with only an ANTHROPIC_BASE_URL change.
+#
+# Run:  .litellm-venv/bin/litellm --config litellm-anthropic.yaml --host 0.0.0.0 --port 8200
+model_list:
+  # Wildcard: ANY model the platform requests (claude-sonnet-4-6,
+  # claude-haiku-4-5-20251001, ...) routes to the local vLLM model.
+  - model_name: "*"
+    litellm_params:
+      model: openai/qwen3-30b
+      api_base: http://localhost:8000/v1
+      api_key: "vllm-local"
+
+litellm_settings:
+  drop_params: true          # silently drop params vLLM doesn't accept (e.g. thinking)
+  request_timeout: 600
+
+general_settings:
+  # No master key — the platform sends a (now-dead) Anthropic key we ignore.
+  telemetry: false

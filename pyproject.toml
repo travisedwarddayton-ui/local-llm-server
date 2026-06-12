@@ -1,0 +1,8 @@
+[project]
+name = "local-llm-server"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "vllm>=0.21.0",
+]
