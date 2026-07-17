@@ -21,7 +21,7 @@ MODEL="${MODEL:-cyankiwi/Qwen3-30B-A3B-Instruct-2507-AWQ-4bit}"
 QUANT="${QUANT:-compressed-tensors}"
 TOOL_PARSER="${TOOL_PARSER:-}"          # set (e.g. hermes / qwen3_coder) to enable --enable-auto-tool-choice
 MAX_MODEL_LEN="${MAX_MODEL_LEN:-16384}"
-GPU_MEM_UTIL="${GPU_MEM_UTIL:-0.90}"   # 0.90 (was 0.85): the instruct's compressed-tensors g32 quant carries more
+GPU_MEM_UTIL="${GPU_MEM_UTIL:-0.90}"   # 0.90: KV fits 16K default; leaves ~1.3GB VRAM for the HHEM gate (torch GPU-only, hard rule)
                                        # scale/zero metadata than the coder's g128 awq_marlin, so 0.85 left the KV
                                        # cache ~0.2 GiB short of a 16384 context. 0.90 fits weights+KV on the 4090.
 PORT="${PORT:-8000}"
